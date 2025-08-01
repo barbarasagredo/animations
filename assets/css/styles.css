@@ -4,24 +4,28 @@
 * {
   margin: 0;
   color: var(--red);
+  padding: 0;
 }
 
 .grid-container {
   display: grid;
   grid-template-areas:
-    "navbar navbar"
-    "aside main"
-    "footer footer";
+    "navbar"
+    "main"
+    "footer";
   background-color: var(--bg-light);
   font-family: "Lora", serif;
   height: 100vh;
+  /* width: 100%; */
+  /* grid-template-columns: 10em auto; */
+  grid-template-rows: 3em auto 6em;
 }
 
 .title {
   text-transform: uppercase;
   letter-spacing: 0.3em;
   font-weight: 600;
-  font-size: larger;
+  font-size: small;
 }
 
 li,
@@ -33,39 +37,51 @@ a {
 .navbar {
   grid-area: navbar;
   display: flex;
-  width: 100%;
+  /* width: 100%; */
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--red);
+  padding: 0 0.5em;
+  /* border-bottom: 1px solid var(--red); */
 }
 
 .navbar-brand {
   display: flex;
   align-items: center;
-  gap: 1em;
+  gap: 0.4em;
 }
 
-.nav-pills {
+.navbar-brand > img {
+  width: 28px;
+  height: 28px;
+}
+
+/* .nav-pills {
   display: flex;
   row-gap: 1em;
   flex-direction: column;
-}
+} */
 
 .aside {
   grid-area: aside;
-  display: flex;
+  display: none;
 }
 
 .main-container {
   grid-area: main;
+  display: grid;
+  place-items: center;
 }
 
-.article {
-  height: 20em;
-}
+/* .article {
+ width: 100%;
+} */
 
 .img {
   height: 20em;
+  width: 24em;
+  /* width: 98%; */
+  background-position: center;
+  background-size: cover;
 }
 
 .footer {
