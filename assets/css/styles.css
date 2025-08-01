@@ -1,0 +1,94 @@
+@import url("./guide-styles.css");
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap");
+
+* {
+  margin: 0;
+  color: var(--red);
+}
+
+.grid-container {
+  display: grid;
+  grid-template-areas:
+    "navbar navbar"
+    "aside main"
+    "footer footer";
+  background-color: var(--bg-light);
+  font-family: "Lora", serif;
+  height: 100vh;
+}
+
+.title {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 600;
+  font-size: larger;
+}
+
+li,
+a {
+  list-style-type: none;
+  text-decoration: none;
+}
+
+.navbar {
+  grid-area: navbar;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--red);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.nav-pills {
+  display: flex;
+  row-gap: 1em;
+  flex-direction: column;
+}
+
+.aside {
+  grid-area: aside;
+  display: flex;
+}
+
+.main-container {
+  grid-area: main;
+}
+
+.article {
+  height: 20em;
+}
+
+.img {
+  height: 20em;
+}
+
+.footer {
+  display: flex;
+  grid-area: footer;
+  background-color: var(--red);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  row-gap: 0.5em;
+}
+
+.footer-icons {
+  display: flex;
+  flex-direction: row;
+  padding: 0;
+  gap: 1em;
+}
+
+.footer-item {
+  color: var(--bg-light);
+}
+
+.copyright {
+  display: flex;
+}
