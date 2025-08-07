@@ -7,18 +7,11 @@
   padding: 0;
 }
 
-.grid-container {
-  display: grid;
-  grid-template-areas:
-    "navbar"
-    "main"
-    "footer";
+body {
   background-color: var(--bg-light);
   font-family: "Lora", serif;
   height: 100vh;
-  /* width: 100%; */
-  /* grid-template-columns: 10em auto; */
-  grid-template-rows: 3em auto 6em;
+  width: 100%;
 }
 
 .title {
@@ -32,16 +25,25 @@ li,
 a {
   list-style-type: none;
   text-decoration: none;
+
+}
+
+.grid-container {
+  display: grid;
+  grid-template-areas:
+    "navbar"
+    "main"
+    "footer";
+  grid-template-rows: 3em auto 6em;
+  height: 100%;
 }
 
 .navbar {
   grid-area: navbar;
   display: flex;
-  /* width: 100%; */
   justify-content: space-between;
   align-items: center;
   padding: 0 0.5em;
-  /* border-bottom: 1px solid var(--red); */
 }
 
 .navbar-brand {
@@ -55,33 +57,27 @@ a {
   height: 28px;
 }
 
-/* .nav-pills {
-  display: flex;
-  row-gap: 1em;
-  flex-direction: column;
-} */
-
 .aside {
   grid-area: aside;
   display: none;
+    text-transform: uppercase;
+  font-size: small;
 }
 
 .main-container {
   grid-area: main;
   display: grid;
   place-items: center;
+  gap: 1em;
+  margin: 1em;
 }
 
-/* .article {
- width: 100%;
-} */
-
 .img {
-  height: 20em;
-  width: 24em;
-  /* width: 98%; */
+  max-height: 16em;
+  max-width: 22em;
   background-position: center;
   background-size: cover;
+  
 }
 
 .footer {
@@ -107,4 +103,59 @@ a {
 
 .copyright {
   display: flex;
+}
+
+@media (min-width: 576px) {
+  .main-container {
+    grid-area: main;
+    display: grid;
+    place-items: center;
+    grid-template-columns: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .main-container {
+    grid-template-columns: auto auto;
+  }
+}
+@media (min-width: 1024px) {
+  .main-container {
+    grid-template-columns: auto auto auto;
+  }
+
+  .grid-container {
+    grid-template-areas:
+      "navbar  main"
+      "aside main"
+      "footer footer";
+    grid-template-columns: 4em auto;
+    grid-template-rows: 2fr 100px 6em;
+  }
+
+  .navbar {
+    align-items: flex-start;
+  }
+
+  .navbar-brand {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  .title {
+    writing-mode: vertical-rl; /* Texto de arriba hacia abajo */
+    transform: rotate(180deg);
+    font-size: medium;
+  }
+
+  .bars {
+    display: none;
+  }
+
+  .aside {
+    display: flex;
+    justify-content: flex-start;
+    padding: 1em;
+  }
 }
