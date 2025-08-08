@@ -19,6 +19,7 @@ body {
   letter-spacing: 0.3em;
   font-weight: 600;
   font-size: x-small;
+      text-decoration: none;
 }
 
 .title-container {
@@ -30,10 +31,15 @@ body {
   margin: 1em 0;
 }
 
-li,
-a {
+.links {
   list-style-type: none;
   text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.links:hover {
+  color: green;
+  transform: translateY(-3px);
 }
 
 .grid-container {
@@ -65,6 +71,20 @@ a {
 .navbar-brand > img {
   width: 28px;
   height: 28px;
+  clip-path: circle(30% at 50% 50%);
+  animation: blinking 1.5s ease-in-out infinite;
+}
+
+@keyframes blinking {
+  0%,
+  100% {
+    filter: brightness(1);
+    opacity: 1;
+  }
+  50% {
+    filter: brightness(1.6);
+    opacity: 0.8;
+  }
 }
 
 .aside {
@@ -92,6 +112,13 @@ a {
   object-fit: cover;
   background-position: center;
   background-size: cover;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  border-radius: 1px;
+}
+
+.img:hover {
+  transform: scale(1.01);
+  filter: brightness(1.2) saturate(1.2);
 }
 
 .main-galery {
@@ -121,6 +148,16 @@ a {
   font-size: small;
 }
 
+.blog-items > img {
+  transition: transform 0.4s ease, filter 0.4s ease;
+  border-radius: 1px;
+}
+
+.blog-items > img:hover {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
 .contact-container {
   grid-area: contact;
 }
@@ -143,7 +180,7 @@ a {
   display: flex;
   flex-direction: row;
   padding: 0;
-  gap: 1em;
+  gap: 2em;
 }
 
 .footer-item {
@@ -152,6 +189,7 @@ a {
 
 .copyright {
   display: flex;
+  margin-top: 0.2em;
 }
 
 @media (min-width: 330px) {
@@ -203,8 +241,8 @@ a {
   }
 
   .container {
-  margin: 0 1em 2em 4em;
-}
+    margin: 0 1em 2em 4em;
+  }
 
   .aside > ul {
     display: flex;
@@ -229,13 +267,21 @@ a {
     width: 3em;
   }
 
-  @media (min-width: 990px) {
-    .blog-items > p {
-      font-size: medium;
-    }
+  .blog-items > p {
+    font-size: medium;
+  }
 
-    .contact-container > p {
-      font-size: medium;
-    }
+  .contact-container > p {
+    font-size: medium;
+  }
+}
+
+@media (min-width: 990px) {
+  .blog-items > p {
+    font-size: large;
+  }
+
+  .contact-container > p {
+    font-size: large;
   }
 }
