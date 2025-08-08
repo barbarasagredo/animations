@@ -1,47 +1,40 @@
 @import url("./guide-styles.css");
 @import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap");
 
+/* Global */
 * {
   margin: 0;
-  color: var(--red);
   padding: 0;
+  color: var(--red);
 }
 
 body {
-  background-color: var(--bg-light);
   font-family: "Lora", serif;
-  height: 100vh;
+  background-color: var(--bg-light);
   width: 100%;
+  height: 100vh;
 }
 
-.title {
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-weight: 600;
-  font-size: x-small;
-      text-decoration: none;
-}
-
+/* Typography */
+.title,
 .title-container {
   text-transform: uppercase;
   letter-spacing: 0.3em;
   font-weight: 600;
+}
+
+.title {
+  font-size: x-small;
+  text-decoration: none;
+}
+
+.title-container {
   font-size: smaller;
   justify-self: flex-start;
   margin: 1em 0;
 }
 
-.links {
-  list-style-type: none;
-  text-decoration: none;
-  transition: all 0.4s ease;
-}
-
-.links:hover {
-  color: green;
-  transform: translateY(-3px);
-}
-
+/* Layout */
 .grid-container {
   display: grid;
   grid-template-areas:
@@ -54,12 +47,13 @@ body {
   height: 100%;
 }
 
+/* Navbar */
 .navbar {
   grid-area: navbar;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 0.8em 0.5em 0 0.5em;
+  margin: 0.8em 0.5em;
 }
 
 .navbar-brand {
@@ -75,6 +69,7 @@ body {
   animation: blinking 1.5s ease-in-out infinite;
 }
 
+/* Animation */
 @keyframes blinking {
   0%,
   100% {
@@ -87,6 +82,7 @@ body {
   }
 }
 
+/* Aside */
 .aside {
   grid-area: aside;
   display: none;
@@ -94,11 +90,12 @@ body {
   font-size: small;
 }
 
+/* Main Container */
 .container {
   display: flex;
   flex-direction: column;
   gap: 0.2em;
-  margin: 0 1em 2em 1em;
+  margin: 0 1em 2em;
   font-size: small;
 }
 
@@ -106,14 +103,15 @@ body {
   grid-area: main;
 }
 
+/* Images */
 .img {
   width: 100%;
   height: auto;
   object-fit: cover;
   background-position: center;
   background-size: cover;
-  transition: transform 0.4s ease, filter 0.4s ease;
   border-radius: 1px;
+  transition: transform 0.4s ease, filter 0.4s ease;
 }
 
 .img:hover {
@@ -121,12 +119,14 @@ body {
   filter: brightness(1.2) saturate(1.2);
 }
 
+/* Gallery */
 .main-galery {
   display: grid;
   gap: 1em;
   grid-template-columns: repeat(auto-fit, minmax(22em, 1fr));
 }
 
+/* Blog */
 .blog-container {
   grid-area: blog;
 }
@@ -136,21 +136,14 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 1em;
+  text-align: center;
 }
 
 .blog-items > img {
   height: 4em;
   width: 8em;
-}
-
-.blog-items > p {
-  text-align: center;
-  font-size: small;
-}
-
-.blog-items > img {
-  transition: transform 0.4s ease, filter 0.4s ease;
   border-radius: 1px;
+  transition: transform 0.4s ease, filter 0.4s ease;
 }
 
 .blog-items > img:hover {
@@ -158,6 +151,11 @@ body {
   cursor: pointer;
 }
 
+.blog-items > p {
+  font-size: small;
+}
+
+/* Contact */
 .contact-container {
   grid-area: contact;
 }
@@ -167,20 +165,20 @@ body {
   font-size: small;
 }
 
+/* Footer */
 .footer {
-  display: flex;
   grid-area: footer;
-  background-color: var(--red);
+  display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-color: var(--red);
 }
 
 .footer-icons {
   display: flex;
-  flex-direction: row;
-  padding: 0;
   gap: 2em;
+  padding: 0;
 }
 
 .footer-item {
@@ -192,10 +190,23 @@ body {
   margin-top: 0.2em;
 }
 
+/* Links */
+.links {
+  list-style-type: none;
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.links:hover {
+  color: green;
+  transform: translateY(-3px);
+}
+
+/* Media Queries */
 @media (min-width: 330px) {
   .title {
-    font-weight: 600;
     font-size: medium;
+    font-weight: 600;
   }
 }
 
@@ -215,18 +226,15 @@ body {
   }
 
   .navbar-brand {
-    display: flex;
     flex-direction: column;
   }
 
   .title {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
-    font-size: medium;
   }
 
   .title-container {
-    font-weight: 600;
     font-size: medium;
   }
 
@@ -240,10 +248,6 @@ body {
     transform: rotate(180deg);
   }
 
-  .container {
-    margin: 0 1em 2em 4em;
-  }
-
   .aside > ul {
     display: flex;
     justify-content: center;
@@ -251,7 +255,13 @@ body {
     gap: 1em;
   }
 
-  .contact-container > p {
+  .container {
+    margin: 0 1em 2em 4em;
+  }
+
+  .contact-container > p,
+  .blog-items > p {
+    font-size: medium;
     margin: 0 2em;
   }
 
@@ -266,22 +276,11 @@ body {
     position: fixed;
     width: 3em;
   }
-
-  .blog-items > p {
-    font-size: medium;
-  }
-
-  .contact-container > p {
-    font-size: medium;
-  }
 }
 
 @media (min-width: 990px) {
+  .contact-container > p,
   .blog-items > p {
-    font-size: large;
-  }
-
-  .contact-container > p {
     font-size: large;
   }
 }
